@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#091212">
+<title>PASSAGE · Полёт в реальном времени</title>
+<meta name="description" content="Две минуты сквозь поля, воду и камень. 26 планов, отрисованных на твоём устройстве. WebGL, до 3840 × 2160.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23121715' d='M0 0H64V64H0z'/%3E%3Cpath d='M12 54V29a20 20 0 1 1 40 0v25M22 54V29a10 10 0 1 1 20 0v25' fill='none' stroke='%23f1ca86' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="cinema" aria-label="Трёхмерная панорама. Перетаскивай для осмотра, колесо меняет угол обзора."></canvas>
+<div id="loading" role="status">
+ <svg viewBox="0 0 70 72" aria-hidden="true"><path d="M4 68V35a31 31 0 1 1 62 0v33M13 68V35a22 22 0 1 1 44 0v33M22 68V35a13 13 0 1 1 26 0v33M31 68V35a4 4 0 1 1 8 0v33"/></svg>
+ <strong>PASSAGE</strong><div class="line"><i id="meter"></i></div>
+ <span id="wait">Готовим ландшафт</span>
+ <a id="retry" hidden href="?quality=hd">Запустить в HD</a>
+ <noscript>Для полёта включи JavaScript и WebGL 2.</noscript>
+</div>
+<header>
+ <div class="brand">PASSAGE</div>
+ <div class="modes">
+  <span id="resolution"></span>
+  <button id="ultra" title="4K Ultra / Авто (U)" aria-pressed="false">4K <b>ULTRA</b></button>
+ </div>
+</header>
+<footer>
+ <div class="label"><span id="chapterN">01</span><em></em><span id="chapter">Золотое поле</span></div>
+ <div class="controls">
+  <button id="play" title="Пуск / пауза (пробел)" aria-label="Пауза">
+   <svg viewBox="0 0 24 24"><path class="stop" d="M7 5v14M17 5v14"/><path class="start" d="M6 4l13 8-13 8Z"/></svg>
+  </button>
+  <button id="zero" aria-label="Сначала" title="Сначала"><svg viewBox="0 0 24 24"><path d="M4.6 9a8 8 0 1 1 0 6M4 4v6h6"/></svg></button>
+  <time id="tm">00:00</time>
+  <input id="seek" type="range" min="0" max="120" value="0" step=".01" aria-label="Позиция полёта">
+  <time class="end">02:00</time>
+  <button id="tunnel" title="Перейти к тоннелю (T)" aria-label="Перейти к тоннелю"><svg viewBox="0 0 24 24"><path d="M3 21v-9a9 9 0 1 1 18 0v9M7 21v-9a5 5 0 1 1 10 0v9M11 21l.5-5M13 21l-.5-5"/></svg><span>Тоннель</span></button>
+  <select id="quality" title="Разрешение рендера" aria-label="Разрешение рендера">
+   <option value="auto">Авто</option><option value="hd">720p</option><option value="fhd">1080p</option><option value="qhd">1440p</option><option value="ultra">4K Ultra</option>
+  </select>
+  <button id="full" title="На весь экран (F)" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg></button>
+ </div>
+</footer>
+<div id="notice" role="status"></div>
+<script>
+if(!document.getElementById('cinema').getContext('webgl2',{alpha:false,antialias:false,powerPreference:'high-performance'})){
+ document.getElementById('wait').textContent='Для полёта нужен WebGL 2. Проверь аппаратное ускорение браузера.';
+}
+</script>
+<script src="./vendor/three.min.js"></script>
+<script src="./engine.js"></script>
+<script src="./surfaces.js"></script>
+<script src="./plants.js"></script>
+<script src="./nature.js"></script>
+<script src="./country.js"></script>
+<script src="./woods.js"></script>
+<script src="./cave.js"></script>
+<script src="./film.js"></script>
+<script src="./player.js"></script>
+</body>
+</html>
