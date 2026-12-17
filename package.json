@@ -1,0 +1,8 @@
+{
+  "name": "passage-uhd",
+  "version": "3.0.0",
+  "private": true,
+  "dependencies": {
+    "three": "0.160.0"
+  }
+}
